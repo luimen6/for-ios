@@ -129,7 +129,9 @@ struct Welcome: View {
                 InstanceSelector()
             }
             .onAppear {
-                viewState.isOnboarding = false
+                if viewState.isOnboarding {
+                    viewState.isOnboarding = false
+                }
             }
             .task {
                 viewState.apiInfo = try? await viewState.http.fetchApiInfo().get()
